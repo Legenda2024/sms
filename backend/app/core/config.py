@@ -1,4 +1,4 @@
-﻿from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
@@ -7,7 +7,7 @@ class Settings(BaseSettings):
     app_name: str = "SMS Monitor"
     api_prefix: str = "/api"
 
-    database_url: str = "postgresql://postgres:postgres@db:5432/sms_monitor"
+    database_url: str = "sqlite:///./sms_monitor.db"
 
     jwt_secret: str = "change-me"
     jwt_algorithm: str = "HS256"
@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     telegram_bot_token: str = ""
     telegram_chat_id: str = ""
     telegram_enable_forwarding: bool = False
+    telegram_admin_ids: str = ""
 
     poller_interval_seconds: int = 20
     redact_sensitive_digits: bool = True
